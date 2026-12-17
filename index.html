@@ -1172,15 +1172,15 @@ body {
     </div>
 
     <div class="hud-stats">
-      <div class="xp-box" title="Gana XP explorando expedientes, resolviendo retos y aceptando tu misión">
+      <div class="xp-box" title="Solo necesitas completar 1 caso: 1) Explorar (+40 XP), 2) Elegir tu caso (+100 XP), 3) Verificar su reto (+60 XP)">
         <span class="xp-rank" id="hud-rank">Explorador</span>
         <div class="xp-bar"><div class="xp-fill" id="hud-xp-fill"></div></div>
-        <span class="xp-num" id="hud-xp-num">0 / 350 XP</span>
+        <span class="xp-num" id="hud-xp-num">0 / 200 XP</span>
       </div>
-      <div class="badges-row" aria-label="Insignias de casos explorados">
-        <span class="mini-badge" id="badge-A" title="Caso A · Clínica Neiva">A</span>
-        <span class="mini-badge" id="badge-B" title="Caso B · Banco Bogotá">B</span>
-        <span class="mini-badge" id="badge-C" title="Caso C · Universidad Bucaramanga">C</span>
+      <div class="badges-row" aria-label="Pasos de tu caso elegido">
+        <span class="mini-badge" id="step-1" title="Paso 1: Explorar al menos 1 expediente (o usar la brújula)">1</span>
+        <span class="mini-badge" id="step-2" title="Paso 2: Elegir y aceptar TU caso (solo 1)">2</span>
+        <span class="mini-badge" id="step-3" title="Paso 3: Verificar el reto relámpago de TU caso">3</span>
       </div>
     </div>
 
@@ -1213,7 +1213,7 @@ body {
       <div class="intro-top">
         <div class="hero-kicker"><span class="dot-pulse"></span> Instrucciones · Recurso 2.13 · Semana 2</div>
         <h1>Bienvenido al Banco de Casos:<br>elige tu misión y pasa al simulador</h1>
-        <p>En esta actividad explorarás tres incidentes reales de convergencia IA-ciberseguridad en Colombia. <strong>Debes escoger un solo caso</strong>: con él trabajarás en el <strong>Simulador de umbrales (2.9)</strong> y desarrollarás la <strong>Parte A de tu Informe Integrador (2.14)</strong>.</p>
+        <p>En esta actividad explorarás tres incidentes reales de convergencia IA-ciberseguridad en Colombia. <strong>Debes escoger un solo caso</strong>: con él trabajarás en el <strong>Simulador de umbrales (2.9)</strong> y desarrollarás la <strong>Parte A de tu Informe Integrador (2.14)</strong>. <em>El progreso (100 %) se mide únicamente sobre el caso que elijas; puedes explorar los demás libremente para comparar.</em></p>
       </div>
 
       <div class="intro-cast" aria-label="Personajes de los tres casos">
@@ -1287,7 +1287,7 @@ body {
       <h1>Tres incidentes de IA y ciberseguridad.<br>¿Cuál caso vas a investigar?</h1>
       <p>Explora cada personaje, inspecciona los registros reales del incidente y elige el caso que trabajarás en el <strong>simulador 2.9</strong> (en tu entorno preparado o en Google Colab) y en la <strong>Parte A de tu informe integrador (2.14)</strong>.</p>
       <div class="hero-cta-row">
-        <button type="button" class="btn btn-teal" id="btn-toggle-compass">🧭 ¿No sabes cuál elegir? Test rápido de afinidad (+40 XP)</button>
+        <button type="button" class="btn btn-teal" id="btn-toggle-compass">🧭 ¿No sabes cuál elegir? Test rápido de afinidad (opcional)</button>
         <a class="btn" href="Unidad%202/U2_13_Banco_Casos.pdf" download="U2_13_Banco_Casos.pdf">⬇ Descargar PDF del Banco (2.13)</a>
       </div>
     </section>
@@ -1583,39 +1583,46 @@ function guardarEstado() {
 
 function calcularXp() {
   let xp = 0;
-  xp += estado.explorados.length * 20;   // máx 60
-  xp += estado.retosOk.length * 50;      // máx 150
-  if (estado.brujulaHecha) xp += 40;     // 40
-  if (estado.misionElegida) xp += 100;   // 100 -> total 350 XP
-  return Math.min(350, xp);
+  const pasoExplorado = estado.explorados.length > 0 || estado.brujulaHecha;
+  const pasoElegido = Boolean(estado.misionElegida);
+  const pasoVerificado = estado.misionElegida
+    ? estado.retosOk.includes(estado.misionElegida)
+    : estado.retosOk.length > 0;
+  if (pasoExplorado) xp += 40;
+  if (pasoElegido) xp += 100;
+  if (pasoVerificado) xp += 60;
+  return xp; // Máximo 200 XP = 100 % completando 1 solo caso
 }
 
 function obtenerRango(xp) {
-  if (xp >= 280) return "Estratega IA-Ciber";
-  if (xp >= 180) return "Investigador SOC";
-  if (xp >= 80) return "Analista en Misión";
+  if (xp >= 200) return "Misión lista";
+  if (xp >= 140) return "En misión";
+  if (xp >= 40) return "Analista";
   return "Explorador";
 }
 
 function actualizarHud() {
   const xp = calcularXp();
-  const pct = Math.round((xp / 350) * 100);
+  const pct = Math.round((xp / 200) * 100);
   document.getElementById("hud-xp-fill").style.width = pct + "%";
-  document.getElementById("hud-xp-num").textContent = `${xp} / 350 XP`;
+  document.getElementById("hud-xp-num").textContent = `${xp} / 200 XP`;
   document.getElementById("hud-rank").textContent = obtenerRango(xp);
 
-  ["A", "B", "C"].forEach(id => {
-    const el = document.getElementById("badge-" + id);
-    el.className = "mini-badge";
-    if (estado.retosOk.includes(id)) {
-      el.classList.add("verified");
-      el.textContent = "✓" + id;
-    } else if (estado.explorados.includes(id)) {
-      el.classList.add("seen");
-      el.textContent = id;
-    } else {
-      el.textContent = id;
-    }
+  const pasoExplorado = estado.explorados.length > 0 || estado.brujulaHecha;
+  const pasoElegido = Boolean(estado.misionElegida);
+  const pasoVerificado = estado.misionElegida
+    ? estado.retosOk.includes(estado.misionElegida)
+    : estado.retosOk.length > 0;
+
+  [
+    { id: "step-1", done: pasoExplorado, num: "1" },
+    { id: "step-2", done: pasoElegido, num: "2" },
+    { id: "step-3", done: pasoVerificado, num: "3" }
+  ].forEach(s => {
+    const el = document.getElementById(s.id);
+    if (!el) return;
+    el.className = "mini-badge" + (s.done ? " verified" : "");
+    el.textContent = s.done ? "✓" : s.num;
   });
 
   const pill = document.getElementById("hud-mission-pill");
@@ -1763,7 +1770,7 @@ function renderBrujula() {
 
     panel.innerHTML = `
       <div class="compass-head">
-        <h2>🧭 Resultado de tu Brújula de Misión (+40 XP)</h2>
+        <h2>🧭 Resultado de tu Brújula de Misión (guía sugerida)</h2>
         <div style="display:flex;gap:8px">
           <button type="button" class="btn btn-sm" id="btn-retry-compass">↺ Repetir</button>
           <button type="button" class="btn btn-sm" id="btn-close-compass">✕ Cerrar</button>
@@ -1859,7 +1866,7 @@ function renderExpediente() {
     { id: "logs", lbl: "🖥️ Evidencia forense (8 logs)" },
     { id: "ficha", lbl: "🎛️ Ficha y Simulador 2.9" },
     { id: "preguntas", lbl: "❓ Las 7 preguntas (Parte A)" },
-    { id: "reto", lbl: retoResuelto ? "✅ Reto verificado (+50 XP)" : "🎯 Reto relámpago (+50 XP)" }
+    { id: "reto", lbl: retoResuelto ? "✅ Reto verificado" : "🎯 Reto relámpago (+60 XP)" }
   ];
   const tabsHtml = tabs.map(t => `<button type="button" class="d-tab${tabActual === t.id ? " active" : ""}" data-tab="${t.id}">${t.lbl}</button>`).join("");
 
@@ -1938,9 +1945,10 @@ function renderExpediente() {
     bodyTabHtml = `
       <div class="challenge-box">
         <h4>🎯 Reto relámpago de verificación (${c.codigo})</h4>
+        <p style="margin:0 0 10px;font-size:.82rem;color:var(--txt-dim)">Solo necesitas verificar el reto del <strong>único caso que elijas</strong> para llegar al 100 % (actividad formativa, sin nota en Q10).</p>
         <p style="margin:0;font-size:.93rem;color:#fff;font-weight:700">${c.reto.pregunta}</p>
         <div class="challenge-opts">${optsHtml}</div>
-        <div class="ch-fb${retoResuelto ? " show ok" : ""}" id="ch-fb">${retoResuelto ? "<strong>✓ Expediente verificado (+50 XP):</strong> " + c.reto.fbOk : ""}</div>
+        <div class="ch-fb${retoResuelto ? " show ok" : ""}" id="ch-fb">${retoResuelto ? "<strong>✓ Expediente verificado:</strong> " + c.reto.fbOk : ""}</div>
       </div>
     `;
   }
@@ -2028,7 +2036,7 @@ function renderExpediente() {
       if (ok) {
         btn.classList.add("ok");
         fb.className = "ch-fb show ok";
-        fb.innerHTML = `<strong>✓ ¡Expediente verificado! (+50 XP)</strong> ${c.reto.fbOk}`;
+        fb.innerHTML = `<strong>✓ ¡Expediente verificado!</strong> ${c.reto.fbOk}`;
         if (!estado.retosOk.includes(c.id)) {
           estado.retosOk.push(c.id);
           guardarEstado();

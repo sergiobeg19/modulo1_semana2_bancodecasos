@@ -975,6 +975,157 @@ body {
   gap: 12px;
 }
 
+/* Pantalla inicial de instrucciones */
+.intro-stage {
+  max-width: 980px;
+  margin: 10px auto 0;
+  animation: fadeUp .5s ease both;
+}
+.intro-shell {
+  background: linear-gradient(150deg, rgba(15, 42, 30, 0.94), rgba(7, 21, 15, 0.96));
+  border: 1px solid var(--borde-strong);
+  border-radius: 22px;
+  padding: 30px 32px 28px;
+  box-shadow: var(--shadow), 0 0 40px rgba(154, 230, 78, 0.1);
+}
+.intro-top {
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto 22px;
+}
+.intro-top h1 {
+  margin: 0 0 10px;
+  font-size: clamp(1.6rem, 3vw, 2.3rem);
+  line-height: 1.15;
+  background: linear-gradient(100deg, #ffffff 15%, #c5f78e 65%, #5af0c6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.intro-top p {
+  margin: 0;
+  color: var(--txt-dim);
+  font-size: .96rem;
+}
+.intro-cast {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.cast-chip {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  padding: 8px 10px;
+}
+.cast-chip img {
+  width: 54px;
+  height: 54px;
+  border-radius: 10px;
+  object-fit: cover;
+  object-position: center 15%;
+  border: 1.5px solid var(--lima);
+  flex-shrink: 0;
+}
+.cast-chip strong {
+  display: block;
+  font-size: .82rem;
+  color: #fff;
+  line-height: 1.25;
+}
+.cast-chip span {
+  display: block;
+  font-size: .72rem;
+  color: var(--teal);
+  font-family: var(--mono);
+  margin-bottom: 2px;
+}
+.cast-chip small {
+  display: block;
+  font-size: .72rem;
+  color: var(--txt-mute);
+}
+.intro-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.intro-step {
+  background: rgba(255,255,255,0.035);
+  border: 1px solid var(--borde);
+  border-top: 3px solid var(--lima);
+  border-radius: 14px;
+  padding: 16px 18px;
+}
+.intro-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--lima);
+  color: #06150e;
+  font-weight: 900;
+  font-size: .84rem;
+  margin-bottom: 9px;
+}
+.intro-step h3 {
+  margin: 0 0 6px;
+  font-size: .96rem;
+  color: #fff;
+}
+.intro-step p {
+  margin: 0;
+  font-size: .84rem;
+  color: var(--txt-dim);
+  line-height: 1.48;
+}
+.intro-env-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 22px;
+}
+.intro-env-card {
+  background: rgba(56, 232, 184, 0.07);
+  border: 1px solid rgba(56, 232, 184, 0.32);
+  border-radius: 12px;
+  padding: 12px 15px;
+  font-size: .83rem;
+  color: var(--txt);
+}
+.intro-env-card.colab {
+  background: rgba(246, 183, 60, 0.08);
+  border-color: rgba(246, 183, 60, 0.36);
+}
+.intro-env-card strong {
+  display: block;
+  color: var(--teal);
+  margin-bottom: 3px;
+  font-size: .86rem;
+}
+.intro-env-card.colab strong {
+  color: var(--amber);
+}
+.intro-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.btn-xl {
+  padding: 12px 24px;
+  font-size: .96rem;
+  border-radius: 12px;
+}
+
 /* Nota legal */
 .footer-note {
   margin-top: 28px;
@@ -984,6 +1135,10 @@ body {
 }
 
 @media (max-width: 980px) {
+  .intro-shell { padding: 22px 18px; }
+  .intro-cast { grid-template-columns: 1fr; }
+  .intro-steps { grid-template-columns: 1fr; }
+  .intro-env-grid { grid-template-columns: 1fr; }
   .cases-grid { grid-template-columns: 1fr; }
   .dossier-hero { grid-template-columns: 1fr; }
   .story-grid { grid-template-columns: 1fr; }
@@ -1030,6 +1185,7 @@ body {
     </div>
 
     <div class="hud-actions">
+      <button type="button" class="btn btn-sm" id="btn-show-intro">📋 Instrucciones</button>
       <span class="mission-pill" id="hud-mission-pill"><span class="dot-pulse"></span><span>Misión pendiente</span></span>
       <a class="btn btn-sm" href="Unidad%202/U2_13_Banco_Casos.pdf" target="_blank" rel="noopener">PDF oficial</a>
       <button type="button" class="btn btn-sm" id="btn-fs">⛶ Pantalla completa</button>
@@ -1051,14 +1207,87 @@ body {
     </div>
   </section>
 
+  <!-- PANTALLA INICIAL: INSTRUCCIONES -->
+  <section class="intro-stage" id="stage-intro" aria-live="polite">
+    <article class="intro-shell">
+      <div class="intro-top">
+        <div class="hero-kicker"><span class="dot-pulse"></span> Instrucciones · Recurso 2.13 · Semana 2</div>
+        <h1>Bienvenido al Banco de Casos:<br>elige tu misión y pasa al simulador</h1>
+        <p>En esta actividad explorarás tres incidentes reales de convergencia IA-ciberseguridad en Colombia. <strong>Debes escoger un solo caso</strong>: con él trabajarás en el <strong>Simulador de umbrales (2.9)</strong> y desarrollarás la <strong>Parte A de tu Informe Integrador (2.14)</strong>.</p>
+      </div>
+
+      <div class="intro-cast" aria-label="Personajes de los tres casos">
+        <div class="cast-chip">
+          <img src="img_casos/caso_a_clinica.jpg" alt="Dra. Camila Rojas">
+          <div>
+            <span>CASO A · NEIVA</span>
+            <strong>Dra. Camila Rojas</strong>
+            <small>Clínica IPS · UEBA / SOC</small>
+          </div>
+        </div>
+        <div class="cast-chip">
+          <img src="img_casos/caso_b_banco.jpg" alt="Ing. Mateo Salcedo">
+          <div>
+            <span>CASO B · BOGOTÁ</span>
+            <strong>Ing. Mateo Salcedo</strong>
+            <small>Banco · Deepfake de voz</small>
+          </div>
+        </div>
+        <div class="cast-chip">
+          <img src="img_casos/caso_c_universidad.jpg" alt="Ing. Valeria Mendoza">
+          <div>
+            <span>CASO C · BUCARAMANGA</span>
+            <strong>Ing. Valeria Mendoza</strong>
+            <small>Universidad · Agente LLM</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="intro-steps">
+        <div class="intro-step">
+          <div class="intro-step-num">1</div>
+          <h3>Explora y escoge un caso</h3>
+          <p>Revisa los tres expedientes (historia, logs de evidencia y las 7 preguntas) o responde el <strong>test rápido de afinidad</strong>. Luego pulsa <strong>«Aceptar esta Misión»</strong> para elegir tu caso.</p>
+        </div>
+        <div class="intro-step">
+          <div class="intro-step-num">2</div>
+          <h3>Copia tus parámetros</h3>
+          <p>Dentro del expediente elegido, abre la pestaña <strong>«Ficha y Simulador 2.9»</strong> y copia con un clic los valores oficiales (<code>prevalencia</code>, <code>auc</code>, <code>costo_fp</code>, <code>costo_fn</code> y <code>capacidad</code>).</p>
+        </div>
+        <div class="intro-step">
+          <div class="intro-step-num">3</div>
+          <h3>Ejecuta el Simulador 2.9</h3>
+          <p>Abre el notebook <code>U2_09_Simulador_Umbrales.ipynb</code>, pega tus parámetros en <strong>MODIFICA AQUÍ</strong>, prueba al menos <strong>3 combinaciones</strong> y guarda tus 2 gráficas y el notebook ejecutado.</p>
+        </div>
+      </div>
+
+      <div class="intro-env-grid">
+        <div class="intro-env-card">
+          <strong>💻 Opción A · En tu entorno preparado (local)</strong>
+          Descarga <code>U2_09_Simulador_Umbrales.ipynb</code> desde el botón de cada caso y ábrelo en <strong>VS Code con <code>uv</code></strong> (el proyecto que dejaste listo en el recurso <strong>1.9</strong> de la Semana 1).
+        </div>
+        <div class="intro-env-card colab">
+          <strong>☁️ Opción B · En Google Colab (en línea)</strong>
+          Si tu equipo no tiene el entorno instalado, usa el botón <strong>«Abrir Simulador 2.9»</strong> dentro de cada caso para ejecutarlo directamente en Google Colab con 1 clic.
+        </div>
+      </div>
+
+      <div class="intro-actions">
+        <button type="button" class="btn btn-prim btn-xl" id="btn-start-cases">🚀 Entendido, ver los 3 casos →</button>
+        <a class="btn btn-teal" href="https://colab.research.google.com/github/sergiobeg19/modulo1_semana2_bancodecasos/blob/main/Unidad%202/U2_09_Simulador_Umbrales.ipynb" target="_blank" rel="noopener">Abrir Simulador en Colab ↗</a>
+        <a class="btn" href="Unidad%202/U2_09_Simulador_Umbrales.ipynb" download="U2_09_Simulador_Umbrales.ipynb">⬇ Descargar .ipynb (local)</a>
+      </div>
+    </article>
+  </section>
+
   <!-- VISTA PRINCIPAL: SELECTOR DE CASOS -->
-  <main id="stage-home">
+  <main id="stage-home" style="display:none">
     <section class="hero">
       <div class="hero-kicker"><span class="dot-pulse"></span> Misión Semana 2 · Elige tu caso real en Colombia</div>
       <h1>Tres incidentes de IA y ciberseguridad.<br>¿Cuál caso vas a investigar?</h1>
-      <p>Explora cada personaje, inspecciona los registros reales del incidente y elige el caso que trabajarás en el <strong>simulador 2.9</strong> y en la <strong>Parte A de tu informe integrador (2.14)</strong>.</p>
+      <p>Explora cada personaje, inspecciona los registros reales del incidente y elige el caso que trabajarás en el <strong>simulador 2.9</strong> (en tu entorno preparado o en Google Colab) y en la <strong>Parte A de tu informe integrador (2.14)</strong>.</p>
       <div class="hero-cta-row">
-        <button type="button" class="btn btn-teal" id="btn-toggle-compass">🧭 ¿No sabes cuál elegir? Test rápido de afinidad (+50 XP)</button>
+        <button type="button" class="btn btn-teal" id="btn-toggle-compass">🧭 ¿No sabes cuál elegir? Test rápido de afinidad (+40 XP)</button>
         <a class="btn" href="Unidad%202/U2_13_Banco_Casos.pdf" download="U2_13_Banco_Casos.pdf">⬇ Descargar PDF del Banco (2.13)</a>
       </div>
     </section>
@@ -1590,7 +1819,9 @@ function abrirExpediente(id, tab = "historia") {
     guardarEstado();
   }
 
+  document.getElementById("stage-intro").style.display = "none";
   document.getElementById("stage-home").style.display = "none";
+  document.getElementById("active-banner").style.display = "";
   const view = document.getElementById("stage-dossier");
   view.classList.add("open");
   renderExpediente();
@@ -1902,6 +2133,30 @@ function lanzarParticulas() {
 // =========================================================
 // EVENTOS GLOBALES
 // =========================================================
+function mostrarInstrucciones() {
+  if (typewriterTimer) clearInterval(typewriterTimer);
+  casoAbiertoId = null;
+  document.getElementById("stage-dossier").classList.remove("open");
+  document.getElementById("stage-home").style.display = "none";
+  document.getElementById("stage-intro").style.display = "block";
+  document.getElementById("active-banner").style.display = "none";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function mostrarCasos() {
+  if (typewriterTimer) clearInterval(typewriterTimer);
+  casoAbiertoId = null;
+  document.getElementById("stage-intro").style.display = "none";
+  document.getElementById("stage-dossier").classList.remove("open");
+  document.getElementById("stage-home").style.display = "block";
+  document.getElementById("active-banner").style.display = "";
+  renderTarjetas();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+document.getElementById("btn-start-cases").addEventListener("click", mostrarCasos);
+document.getElementById("btn-show-intro").addEventListener("click", mostrarInstrucciones);
+
 document.getElementById("btn-toggle-compass").addEventListener("click", () => {
   const panel = document.getElementById("compass-panel");
   const abrir = !panel.classList.contains("open");
@@ -1932,9 +2187,10 @@ document.addEventListener("fullscreenchange", () => {
   document.getElementById("btn-fs").textContent = document.fullscreenElement ? "✕ Salir" : "⛶ Pantalla completa";
 });
 
-// Inicializar
+// Inicializar en la pantalla de instrucciones
 actualizarHud();
 renderTarjetas();
+mostrarInstrucciones();
 </script>
 </body>
 </html>

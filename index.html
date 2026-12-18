@@ -1104,14 +1104,18 @@ body {
   background: rgba(246, 183, 60, 0.08);
   border-color: rgba(246, 183, 60, 0.36);
 }
-.intro-env-card strong {
+.intro-env-card .env-tit {
   display: block;
   color: var(--teal);
-  margin-bottom: 3px;
-  font-size: .86rem;
+  margin-bottom: 4px;
+  font-size: .88rem;
+  font-weight: 700;
 }
-.intro-env-card.colab strong {
+.intro-env-card.colab .env-tit {
   color: var(--amber);
+}
+.intro-env-card strong {
+  color: #ffffff;
 }
 .intro-actions {
   display: flex;
@@ -1216,33 +1220,6 @@ body {
         <p>En esta actividad explorarás tres incidentes reales de convergencia IA-ciberseguridad en Colombia. <strong>Debes escoger un solo caso</strong>: con él trabajarás en el <strong>Simulador de umbrales (2.9)</strong> y desarrollarás la <strong>Parte A de tu Informe Integrador (2.14)</strong>. <em>El progreso (100 %) se mide únicamente sobre el caso que elijas; puedes explorar los demás libremente para comparar.</em></p>
       </div>
 
-      <div class="intro-cast" aria-label="Personajes de los tres casos">
-        <div class="cast-chip">
-          <img src="img_casos/caso_a_clinica.jpg" alt="Dra. Camila Rojas">
-          <div>
-            <span>CASO A · NEIVA</span>
-            <strong>Dra. Camila Rojas</strong>
-            <small>Clínica IPS · UEBA / SOC</small>
-          </div>
-        </div>
-        <div class="cast-chip">
-          <img src="img_casos/caso_b_banco.jpg" alt="Ing. Mateo Salcedo">
-          <div>
-            <span>CASO B · BOGOTÁ</span>
-            <strong>Ing. Mateo Salcedo</strong>
-            <small>Banco · Deepfake de voz</small>
-          </div>
-        </div>
-        <div class="cast-chip">
-          <img src="img_casos/caso_c_universidad.jpg" alt="Ing. Valeria Mendoza">
-          <div>
-            <span>CASO C · BUCARAMANGA</span>
-            <strong>Ing. Valeria Mendoza</strong>
-            <small>Universidad · Agente LLM</small>
-          </div>
-        </div>
-      </div>
-
       <div class="intro-steps">
         <div class="intro-step">
           <div class="intro-step-num">1</div>
@@ -1263,19 +1240,17 @@ body {
 
       <div class="intro-env-grid">
         <div class="intro-env-card">
-          <strong>💻 Opción A · En tu entorno preparado (local)</strong>
+          <span class="env-tit">💻 Opción A · En tu entorno preparado (local)</span>
           Descarga <code>U2_09_Simulador_Umbrales.ipynb</code> desde el botón de cada caso y ábrelo en <strong>VS Code con <code>uv</code></strong> (el proyecto que dejaste listo en el recurso <strong>1.9</strong> de la Semana 1).
         </div>
         <div class="intro-env-card colab">
-          <strong>☁️ Opción B · En Google Colab (en línea)</strong>
+          <span class="env-tit">☁️ Opción B · En Google Colab (en línea)</span>
           Si tu equipo no tiene el entorno instalado, usa el botón <strong>«Abrir Simulador 2.9»</strong> dentro de cada caso para ejecutarlo directamente en Google Colab con 1 clic.
         </div>
       </div>
 
       <div class="intro-actions">
-        <button type="button" class="btn btn-prim btn-xl" id="btn-start-cases">🚀 Entendido, ver los 3 casos →</button>
-        <a class="btn btn-teal" href="https://colab.research.google.com/github/sergiobeg19/modulo1_semana2_bancodecasos/blob/main/Unidad%202/U2_09_Simulador_Umbrales.ipynb" target="_blank" rel="noopener">Abrir Simulador en Colab ↗</a>
-        <a class="btn" href="Unidad%202/U2_09_Simulador_Umbrales.ipynb" download="U2_09_Simulador_Umbrales.ipynb">⬇ Descargar .ipynb (local)</a>
+        <button type="button" class="btn btn-prim btn-xl" id="btn-start-cases">Seguir a los casos →</button>
       </div>
     </article>
   </section>
